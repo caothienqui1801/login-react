@@ -1,37 +1,63 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 
-export default function Login() {
+function LoginForm() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
+    const [isSubmitted, setIsSubmitted] = useState(false);
 
     useEffect(() => {
-        if (email && !email.includes("@")) {
-            console.log("Email có vẻ không hợp lệ");
+        if (isSubmitted) {
+            if (email && !email.includes("@gmail.com")) {
+                setError("Email không hợp lệ!");
+            } else {
+                setError("");
+            }
         }
-    }, [email]); // chỉ chạy khi email đổi
+    }, [email, isSubmitted]);
 
+    const handleLogin = () => {
+        setIsSubmitted(true); // đánh dấu là đã bấm Login
+    };
 
     return (
         <div>
-            <h4><i>Đăng nhập</i></h4>
+            <h2>Đăng nhập</h2>
             <div>
                 <input
                     placeholder="Email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                 />
+                {error && (
+                    <p style={{ color: "red", fontSize: "14px", fontWeight: "bold" }}>
+                        {error}
+                    </p>
+                )}
             </div>
+
             <div>
                 <input
-                    placeholder="Mật khẩu"
+                    placeholder="Password"
+                    type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                 />
             </div>
-            <div>
-                <button type="button">Login</button>
-            </div>
 
-        </div>
+            <button onClick={handleLogin}>Login</button>
+
+
+
+            {/* 👉 Thêm dòng này để hiển thị tài khoản */}
+            {isSubmitted && !error && password && (
+                <p style={{ marginTop: "15px", color: "green", fontSize: "15px" }}>
+                    Tài khoản của bạn là: <b>{email}</b>
+                </p>
+            )
+            }
+        </div >
     );
 }
+
+export default LoginForm;
